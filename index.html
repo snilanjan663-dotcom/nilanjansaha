@@ -880,7 +880,7 @@ placeholder="Describe your project..."
 required
 ></textarea>
 
-<button class="submit" type="submit">
+<button class="submit" type="submit" onclick="prepareEmail()">
 PREPARE EMAIL ↗
 </button>
 
@@ -971,34 +971,38 @@ project.dataset.category !== category;
 
 });
 
-// CONTACT FORM
-
-const contactForm = document.getElementById("contactForm");
-
-contactForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
+function prepareEmail() {
 
     const name = document.getElementById("name").value;
     const email = document.getElementById("email").value;
     const type = document.getElementById("type").value;
     const message = document.getElementById("message").value;
 
-    const subject = encodeURIComponent("Website enquiry from " + name);
+    if (!name || !email || !type || !message) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    const subject = encodeURIComponent(
+        "Website Enquiry from " + name
+    );
 
     const body = encodeURIComponent(
         "Name: " + name +
         "\nEmail: " + email +
-        "\nWebsite type: " + type +
-        "\n\nProject details:\n" + message
+        "\nWebsite Type: " + type +
+        "\n\nProject Details:\n" + message
     );
 
-    const mailto = `mailto:snilanjan663@gmail.com?subject=${subject}&body=${body}`;
+    const gmailURL =
+        "https://mail.google.com/mail/?view=cm&fs=1" +
+        "&to=snilanjan663%40gmail.com" +
+        "&su=" + subject +
+        "&body=" + body;
 
-    window.location.assign(mailto);
+    window.open(gmailURL, "_blank");
 
-});
-
+}
 // FOOTER YEAR
 
 document.querySelector("footer").innerHTML =
