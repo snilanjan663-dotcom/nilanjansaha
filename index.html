@@ -880,7 +880,7 @@ placeholder="Describe your project..."
 required
 ></textarea>
 
-<button class="submit" type="submit" onclick="prepareEmail()">
+<button class="submit" type="submit" onclick="prepareEmail(event)">
 PREPARE EMAIL ↗
 </button>
 
@@ -971,21 +971,29 @@ project.dataset.category !== category;
 
 });
 
-function prepareEmail() {
+// FOOTER YEAR
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
+document.querySelector("footer").innerHTML =
+"© " + new Date().getFullYear() +
+" NEXUS WEB STUDIO<br><br>" +
+"DESIGN · DEVELOPMENT · DIGITAL";
+</script>
+  <script>
+function prepareEmail(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
     const type = document.getElementById("type").value;
-    const message = document.getElementById("message").value;
+    const message = document.getElementById("message").value.trim();
 
     if (!name || !email || !type || !message) {
-        alert("Please fill in all fields.");
+        alert("Please fill in all fields!");
         return;
     }
 
-    const subject = encodeURIComponent(
-        "Website Enquiry from " + name
-    );
+    const subject = encodeURIComponent("Website Enquiry from " + name);
 
     const body = encodeURIComponent(
         "Name: " + name +
@@ -994,21 +1002,14 @@ function prepareEmail() {
         "\n\nProject Details:\n" + message
     );
 
-    const gmailURL =
-        "https://mail.google.com/mail/?view=cm&fs=1" +
-        "&to=snilanjan663%40gmail.com" +
+    const gmailURL = "https://mail.google.com/mail/?view=cm&fs=1" +
+        "&to=snilanjan663@gmail.com" +
         "&su=" + subject +
         "&body=" + body;
 
     window.open(gmailURL, "_blank");
 
 }
-// FOOTER YEAR
-
-document.querySelector("footer").innerHTML =
-"© " + new Date().getFullYear() +
-" NEXUS WEB STUDIO<br><br>" +
-"DESIGN · DEVELOPMENT · DIGITAL";
 </script>
 
 </body>
