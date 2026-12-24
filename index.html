@@ -445,12 +445,20 @@ textarea {
 }
 
 button.submit {
-  padding: 14px;
-  border: 0;
-  background: var(--green);
-  color: #6665ac69;
-  cursor: pointer;
-  font-weight: bold;
+    padding: 15px;
+    border: none;
+    background: var(--blue);
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button.submit:hover {
+    background: var(--cyan);
+    color: var(--bg);
+    transform: translateY(-3px);
 }
 
 /* FOOTER */
@@ -967,19 +975,23 @@ project.dataset.category !== category;
 
 const STUDIO_EMAIL = "snilanjan663@gmail.com";
 
-document.getElementById("contactForm")
-.addEventListener("submit", function(event) {
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
+
+    if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+    }
 
     const name = document.getElementById("name").value;
     const email = document.getElementById("email").value;
     const type = document.getElementById("type").value;
     const message = document.getElementById("message").value;
 
-    const subject = encodeURIComponent(
-        "Website enquiry from " + name
-    );
+    const subject = encodeURIComponent("Website enquiry from " + name);
 
     const body = encodeURIComponent(
         "Name: " + name +
@@ -988,12 +1000,12 @@ document.getElementById("contactForm")
         "\n\nProject details:\n" + message
     );
 
-    const mailtoLink =
+    window.open(
         "mailto:" + STUDIO_EMAIL +
         "?subject=" + subject +
-        "&body=" + body;
-
-    window.location.href = mailtoLink;
+        "&body=" + body,
+        "_self"
+    );
 
 });
 
@@ -1003,7 +1015,6 @@ document.querySelector("footer").innerHTML =
 "© " + new Date().getFullYear() +
 " NEXUS WEB STUDIO<br><br>" +
 "DESIGN · DEVELOPMENT · DIGITAL";
-
 </script>
 
 </body>
